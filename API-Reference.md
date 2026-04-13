@@ -194,6 +194,9 @@ async downloadArtwork(artwork, downloadDir, options)
 | `options.quality` | string | 'standard' | 'thumbnail', 'standard', or 'high' |
 | `options.includeDetails` | boolean | false | Save metadata JSON |
 | `options.overwrite` | boolean | false | Overwrite existing files |
+| `options.showProgress` | boolean | false | Show progress bar |
+| `options.compress` | boolean | false | Compress image after download |
+| `options.compressionOptions` | object | {} | Compression settings |
 
 #### Returns
 
@@ -208,7 +211,12 @@ const result = await scraper.downloadArtwork(
   {
     quality: 'standard',
     includeDetails: true,
-    overwrite: false
+    overwrite: false,
+    compress: true,
+    compressionOptions: {
+      quality: 80,
+      width: 1200
+    }
   }
 );
 ```
@@ -234,6 +242,7 @@ async downloadMultipleArtworks(artworks, downloadDir, options)
 | `options.delay` | number | 1000 | Delay between batches (ms) |
 | `options.maxConcurrent` | number | 3 | Max concurrent downloads |
 | `options.overwrite` | boolean | false | Overwrite existing files |
+| `options.showProgress` | boolean | true | Show progress bars |
 
 #### Returns
 
@@ -262,6 +271,64 @@ const summary = await scraper.downloadMultipleArtworks(
   }
 );
 ```
+
+---
+
+### compressImage(inputPath, [outputPath], [options])
+
+Compress an image file to reduce file size.
+
+```javascript
+async compressImage(inputPath, outputPath, options)
+```
+
+#### Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `inputPath` | string | - | Path to input image file |
+| `outputPath` | string | null | Path to save compressed image (defaults to input) |
+| `options.format` | string | null | Output format: 'jpeg', 'png', 'webp' (keep original if null) |
+| `options.quality` | number | 80 | Quality level 1-100 |
+| `options.width` | number | null | Resize width in pixels |
+| `options.height` | number | null | Resize height in pixels |
+| `options.progressive` | boolean | true | Use progressive encoding (JPEG only) |
+
+#### Returns
+
+Promise\<CompressionResult\>
+
+```javascript
+{
+  success: boolean,
+  path: string,
+  originalSize: number,
+  compressedSize: number,
+  originalSizeFormatted: string,
+  compressedSizeFormatted: string,
+  savings: number,
+  savingsFormatted: string,
+  savingsPercent: string
+}
+```
+
+#### Example
+
+```javascript
+const result = await scraper.compressImage(
+  './original.jpg',
+  './compressed.jpg',
+  {
+    quality: 80,
+    width: 1200,
+    format: 'webp'
+  }
+);
+
+console.log(`Saved ${result.savingsPercent}% (${result.savingsFormatted})`);
+```
+
+**Note:** Requires `sharp` package: `npm install sharp`
 
 ---
 

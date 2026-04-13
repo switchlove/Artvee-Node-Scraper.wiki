@@ -7,7 +7,8 @@
 
 ### Guides
 - [💾 Download Guide](Download-Guide)
-- [🔐 Premium Account](Premium-Account)
+- [�️ Compression Guide](Compression-Guide)
+- [�🔐 Premium Account](Premium-Account)
 - [💡 Examples](Examples)
 
 ### Reference

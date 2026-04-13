@@ -120,6 +120,7 @@ await scraper.downloadImage(
 | `quality` | string | 'standard' | Image quality level |
 | `includeDetails` | boolean | false | Save metadata JSON |
 | `overwrite` | boolean | false | Overwrite existing files |
+| `showProgress` | boolean | false | Show progress bar for download |
 
 ### downloadMultipleArtworks Options
 
@@ -130,6 +131,71 @@ await scraper.downloadImage(
 | `delay` | number | 1000 | Delay between batches (ms) |
 | `maxConcurrent` | number | 3 | Concurrent downloads |
 | `overwrite` | boolean | false | Overwrite existing files |
+| `showProgress` | boolean | true | Show multi-bar progress tracking |
+
+## Progress Bars
+
+Visual progress bars display real-time download status with formatted output:
+
+### Features
+
+- **Aligned filenames**: 40-character padding for perfect visual alignment
+- **Human-readable sizes**: File sizes shown in MB (e.g., `2.30 MB`)
+- **Visual separators**: Clean │ characters for better readability
+- **Status indicators**: Shows "(cached)" for existing files
+- **Real-time updates**: Progress updates during active downloads
+
+### Multiple Downloads
+
+```javascript
+// Progress bars enabled by default
+await scraper.downloadMultipleArtworks(
+  results.artworks,
+  './downloads',
+  {
+    quality: 'standard',
+    showProgress: true  // default
+  }
+);
+
+// Output:
+// 📥 17th_Century_Landscape                  │█████████████████████████│ 100% │ 2.30 MB
+// 📥 Dutch_Harbor_Scene                      │████████████░░░░░░░░░░░░░│  60% │ 1.25/2.10 MB
+// 📥 Italian_Countryside                     │█████████████████████████│ 100% │ 1.87 MB (cached)
+```
+
+### Single Download
+
+```javascript
+await scraper.downloadArtwork(
+  artwork,
+  './downloads',
+  {
+    quality: 'high',
+    showProgress: true
+  }
+);
+
+// Output:
+// 📥 masterpiece.jpg                    │██████████████████████████████│ 100% │ 15.2/15.2 MB │ ETA: 0s
+```
+
+### Disable Progress Bars
+
+```javascript
+// Use basic console logging instead
+await scraper.downloadMultipleArtworks(
+  results.artworks,
+  './downloads',
+  {
+    showProgress: false
+  }
+);
+
+// Output:
+// Progress: 5/10 (4 successful)
+// Progress: 10/10 (9 successful)
+```
 
 ## Organize Downloads
 
