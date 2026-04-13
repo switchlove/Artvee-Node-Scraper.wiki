@@ -19,12 +19,22 @@ Creates a new scraper instance.
 | `options` | Object | Optional configuration |
 | `options.authCookie` | string | Authentication cookie for premium account |
 | `options.headers` | Object | Additional HTTP headers |
+| `options.maxRetries` | number | Maximum retry attempts on failure (default: 3) |
+| `options.retryDelay` | number | Base retry delay in ms (default: 1000) |
+| `options.enableResume` | boolean | Enable resume for interrupted downloads (default: true) |
 
 #### Example
 
 ```javascript
 // Basic scraper
 const scraper = new ArtveeScraper();
+
+// Scraper with retry configuration
+const resilientScraper = new ArtveeScraper({
+  maxRetries: 5,
+  retryDelay: 500,
+  enableResume: true
+});
 
 // Premium scraper with authentication
 const premiumScraper = new ArtveeScraper({
@@ -43,6 +53,9 @@ const premiumScraper = new ArtveeScraper({
 | `authCookie` | string\|null | Authentication cookie |
 | `customHeaders` | Object | Additional headers |
 | `isPremium` | boolean | Whether premium account is active |
+| `maxRetries` | number | Default maximum retry attempts |
+| `retryDelay` | number | Default base retry delay in ms |
+| `enableResume` | boolean | Default resume enabled state |
 
 ---
 
@@ -149,6 +162,11 @@ async downloadImage(imageUrl, outputPath, options)
 | `imageUrl` | string | - | URL of image to download |
 | `outputPath` | string | - | Local path to save image |
 | `options.overwrite` | boolean | false | Overwrite if exists |
+| `options.showProgress` | boolean | false | Show progress bar |
+| `options.compress` | boolean | false | Compress after download |
+| `options.resume` | boolean | true | Resume interrupted downloads |
+| `options.maxRetries` | number | 3 | Maximum retry attempts |
+| `options.retryDelay` | number | 1000 | Base retry delay in ms |
 
 #### Returns
 
@@ -161,6 +179,8 @@ Promise\<DownloadResult\>
   size?: number,
   sizeFormatted?: string,
   skipped?: boolean,
+  resumed?: boolean,
+  compressed?: boolean,
   error?: string
 }
 ```
@@ -197,6 +217,9 @@ async downloadArtwork(artwork, downloadDir, options)
 | `options.showProgress` | boolean | false | Show progress bar |
 | `options.compress` | boolean | false | Compress image after download |
 | `options.compressionOptions` | object | {} | Compression settings |
+| `options.resume` | boolean | true | Resume interrupted downloads |
+| `options.maxRetries` | number | 3 | Maximum retry attempts |
+| `options.retryDelay` | number | 1000 | Base retry delay in ms |
 
 #### Returns
 

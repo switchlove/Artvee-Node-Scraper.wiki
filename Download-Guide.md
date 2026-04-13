@@ -197,6 +197,122 @@ await scraper.downloadMultipleArtworks(
 // Progress: 10/10 (9 successful)
 ```
 
+## Retry & Resume
+
+### Automatic Retry on Failures
+
+Downloads automatically retry on network failures with exponential backoff:
+
+```javascript
+// Configure retry behavior
+const scraper = new ArtveeScraper({
+  maxRetries: 3,        // Retry up to 3 times (default)
+  retryDelay: 1000,     // Base delay 1000ms (default)
+  enableResume: true    // Enable resume (default)
+});
+
+// Downloads will automatically retry with exponential backoff:
+// Attempt 1: fails
+// Wait 1s → Attempt 2: fails
+// Wait 2s → Attempt 3: fails
+// Wait 4s → Final attempt
+```
+
+**Retry Behavior:**
+- Exponential backoff prevents server overload
+- Random jitter added to delays (0-30%)
+- Retry messages show attempt number and delay
+- Example delays: 1s → 2s → 4s → 8s
+
+**Console Output:**
+```
+⚠️  Download failed (attempt 1/3): socket hang up
+   Retrying in 1.2s...
+⚠️  Download failed (attempt 2/3): socket hang up  
+   Retrying in 2.4s...
+✓ Download successful
+```
+
+### Resume Interrupted Downloads
+
+Downloads can resume from where they stopped if interrupted:
+
+```javascript
+// Resume is enabled by default
+await scraper.downloadArtwork(artwork, './downloads', {
+  quality: 'high',
+  resume: true,      // default
+  showProgress: true
+});
+
+// If interrupted, run again to resume:
+// ↻ masterpiece.jpg │████████████░░░░░░░░│ 65% │ 10.5/15.2 MB (resuming)
+```
+
+**How Resume Works:**
+1. Incomplete downloads create `.partial` marker files
+2. On next attempt, checks for partial marker
+3. Uses HTTP Range headers to resume from last byte
+4. Progress bar shows ↻ symbol for resumed downloads
+5. Marker automatically removed when complete
+
+**Disable Resume (Fresh Download):**
+```javascript
+await scraper.downloadArtwork(artwork, './downloads', {
+  resume: false,     // Always start fresh
+  overwrite: true
+});
+```
+
+### Custom Retry Configuration
+
+Override retry settings per download:
+
+```javascript
+// Aggressive retry for unreliable connections
+await scraper.downloadArtwork(artwork, './downloads', {
+  quality: 'high',
+  maxRetries: 5,     // More retries
+  retryDelay: 500    // Shorter initial delay
+});
+
+// No retry (fail immediately)
+await scraper.downloadArtwork(artwork, './downloads', {
+  maxRetries: 0
+});
+```
+
+### Clean Up Partial Downloads
+
+If you have interrupted downloads, you can find and clean them:
+
+```javascript
+const fs = require('fs');
+const path = require('path');
+
+function cleanupPartialDownloads(downloadDir) {
+  const files = fs.readdirSync(downloadDir);
+  let cleaned = 0;
+  
+  for (const file of files) {
+    if (file.endsWith('.partial')) {
+      const partialPath = path.join(downloadDir, file);
+      const imagePath = partialPath.replace('.partial', '');
+      
+      // Remove both partial marker and incomplete file
+      if (fs.existsSync(partialPath)) fs.unlinkSync(partialPath);
+      if (fs.existsSync(imagePath)) fs.unlinkSync(imagePath);
+      cleaned++;
+    }
+  }
+  
+  console.log(`Cleaned ${cleaned} partial downloads`);
+}
+
+// Usage
+cleanupPartialDownloads('./downloads');
+```
+
 ## Organize Downloads
 
 ### By Category and Century
