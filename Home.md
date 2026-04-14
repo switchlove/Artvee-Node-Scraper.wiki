@@ -1,15 +1,17 @@
 # Artvee Node.js Scraper
 
-Welcome to the Artvee Scraper wiki! This is a powerful Node.js tool for scraping and downloading artwork from [Artvee.com](https://artvee.com/).
+Welcome to the Artvee Scraper wiki! A powerful Node.js tool for scraping and downloading public domain artwork from [Artvee.com](https://artvee.com/).
 
 ## 🎨 Features
 
-- **Smart Scraping**: Scrape artworks with advanced filtering by category, century, and orientation
-- **Batch Downloads**: Download multiple artworks with configurable concurrency
-- **Premium Support**: Full support for premium accounts with high-quality downloads
-- **Quality Options**: Choose between thumbnail, standard (1800px), and high quality downloads
-- **Metadata Export**: Save artwork details as JSON alongside images
-- **Pagination**: Navigate through thousands of artworks across multiple pages
+- **Smart Filtering** - Search by category, century, orientation
+- **Multi-Quality Downloads** - Thumbnail, standard (1800px), high (up to 7000px+)
+- **Progress Tracking** - Beautiful visual progress bars with file sizes  
+- **Image Compression** - Reduce file sizes by 80%+ with format conversion
+- **Auto Retry & Resume** - Robust downloads with exponential backoff
+- **Batch Processing** - Concurrent downloads with rate limiting
+- **Metadata Export** - Save artwork details as JSON
+- **Premium Support** - Full premium account integration
 
 ## 🚀 Quick Start
 
@@ -17,11 +19,11 @@ Welcome to the Artvee Scraper wiki! This is a powerful Node.js tool for scraping
 # Install dependencies
 npm install
 
-# Run scraper example
-npm run test-scrape
-
-# Run download example
-npm run test-download
+# Run examples
+npm run test-scrape          # Scraping demo
+npm run test-download        # Download demo
+npm run test-compression     # Compression demo
+npm run demo-retry-resume    # Retry/resume demo
 ```
 
 ## 📚 Documentation

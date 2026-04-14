@@ -101,6 +101,41 @@ console.log(results.artworks);
 }
 ```
 
+## Image Quality Levels
+
+When downloading, you can choose between three quality levels:
+
+### Quality Comparison
+
+| Quality | Resolution | File Size | Speed | Account | Best For |
+|---------|-----------|-----------|-------|---------|----------|
+| `thumbnail` | ~500px | 50-100 KB | Fast | Free | Previews, catalogs, quick browsing |
+| `standard` | 1800px | 1-3 MB | Moderate | Free | General use, digital viewing, web |
+| `high` | 4000-7000px+ | 10-30 MB | Slow | Premium* | Printing, professional, archival |
+
+\* Some high-quality images may require a premium account.
+
+### Quality Examples
+
+```javascript
+// Download thumbnail for quick preview
+await scraper.downloadArtwork(artwork, './downloads', {
+  quality: 'thumbnail'
+});
+
+// Download standard quality (recommended for most uses)
+await scraper.downloadArtwork(artwork, './downloads', {
+  quality: 'standard'  // Default
+});
+
+// Download high quality for printing
+await scraper.downloadArtwork(artwork, './downloads', {
+  quality: 'high'
+});
+```
+
+See [Download Guide](Download-Guide) for more details.
+
 ## Common Use Cases
 
 ### 1. Filter by Century
