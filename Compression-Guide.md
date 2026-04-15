@@ -336,4 +336,4 @@ If compressed images look poor:
 
 - [Download Guide](Download-Guide.md) - Image download options
 - [API Reference](API-Reference.md) - Complete API documentation
-- [Examples](../examples/compression.js) - Compression examples
+- [Examples](Examples.md) - Compression examples

@@ -81,13 +81,11 @@ Contributions are welcome! Please feel free to submit issues or pull requests.
 
 ## 📄 License
 
-[Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)
+[MIT License](https://github.com/switchlove/Artvee-Node-Scraper/blob/main/LICENSE)
 
 You are free to use, modify, and distribute this code as long as you:
 - Give appropriate credit
-- Share derivatives under the same license
-
-ISC License
+- Include the original license notice
 
 ## ⚠️ Disclaimer
 

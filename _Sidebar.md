@@ -26,4 +26,4 @@
 
 **Quick Links**
 - [Report Issue](https://github.com/switchlove/Artvee-Node-Scraper/issues)
-- [Contributing](https://github.com/switchlove/Artvee-Node-Scraper/blob/main/CONTRIBUTING.md)
+- [Contributing](https://github.com/switchlove/Artvee-Node-Scraper/blob/main/.github/CONTRIBUTING.md)

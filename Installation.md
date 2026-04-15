@@ -12,7 +12,7 @@
 
 ### Option A: Clone with Git
 ```bash
-git clone https://github.com/switchlove/artvee-node-scraper.git
+git clone https://github.com/switchlove/Artvee-Node-Scraper.git
 cd artvee-node-scraper
 ```
 
