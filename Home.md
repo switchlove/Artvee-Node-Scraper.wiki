@@ -36,6 +36,11 @@ npm run demo-retry-resume    # Retry/resume demo
 - **[Examples](Examples)** - Code examples and use cases
 - **[FAQ](FAQ)** - Frequently asked questions
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
+- **[Security and Disclosure](Security-and-Disclosure)** - Vulnerability reporting and response process
+- **[Release Verification](Release-Verification)** - Verify signed release artifacts
+- **[Project Policies](Project-Policies)** - Governance, contribution, and policy links
+- **[Upgrade and Compatibility](Upgrade-and-Compatibility)** - Supported versions and safe upgrades
+- **[Automation Recipes](Automation-Recipes)** - CI and workflow command recipes
 
 ## 🔍 Available Filters
 
